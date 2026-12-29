@@ -4,6 +4,8 @@ permissions:
   contents: write
 permissions:
   contents: write
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -16,6 +18,9 @@ jobs:
       - run: gradle assembleDebug
       - uses: actions/upload-artifact@v4
         with: { name: PocoCam-apk, path: app/build/outputs/apk/debug/app-debug.apk }
+      - run: gh release create "v0.1-${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "PocoCam 0.1" --notes "Test build"
+        env:
+          GH_TOKEN: ${{ github.token }}
       - run: gh release create "v0.1-${{ github.run_number }}" app/build/outputs/apk/debug/app-debug.apk --title "PocoCam 0.1" --notes "Test build"
         env:
           GH_TOKEN: ${{ github.token }}
